@@ -2,6 +2,8 @@
 
 A static Astro and TypeScript site for projects, experience, education, skills, awards, a printable résumé, and contact information.
 
+[Visit the portfolio](https://blackduomu.github.io/portfolio/)
+
 ## Develop and verify
 
 Use Node.js 24 and npm.
@@ -29,9 +31,9 @@ The dev server prints its local URL. The preview serves the production build fro
 
 ## Deploy to GitHub Pages
 
-The portfolio uses GitHub Pages and the repository’s free `github.io` address. Choose **GitHub Actions** as the Pages source, set repository variable `PORTFOLIO_PAGES_ENABLED` to `true`, and run **Deploy to GitHub Pages** manually from the default branch. The workflow uses the Pages origin and base path for the build. [Astro deployment guide for GitHub Pages](https://docs.astro.build/en/guides/deploy/github/)
+The portfolio uses the free GitHub Pages address. The `main` branch holds the source. The Pages publishing source is the root of the `gh-pages` branch, which holds the tested static output and `.nojekyll`. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-To reproduce a project-repository layout locally in PowerShell:
+Build and validate the production paths in PowerShell from the source checkout:
 
 ```powershell
 $env:PORTFOLIO_SITE = 'https://blackduomu.github.io'
@@ -42,6 +44,27 @@ npm run preview
 ```
 
 Open the preview URL at `/portfolio/`. Clear both variables and rebuild for root-path review.
+
+To publish the verified build, use a fresh temporary checkout from the source directory:
+
+```powershell
+$stage = 'output/gh-pages-update'
+if (Test-Path -LiteralPath $stage) { throw 'Use a fresh temporary checkout.' }
+git clone --single-branch --branch gh-pages https://github.com/BlackDuomu/portfolio.git $stage
+if ($LASTEXITCODE -ne 0) { throw 'Could not clone the publishing branch.' }
+git -C $stage rm -r -- .
+if ($LASTEXITCODE -ne 0) { throw 'Could not clear the previously generated files.' }
+Get-ChildItem -LiteralPath dist -Force | ForEach-Object {
+  Copy-Item -LiteralPath $_.FullName -Destination $stage -Recurse -ErrorAction Stop
+}
+New-Item -ItemType File -Path (Join-Path $stage '.nojekyll') -Force
+git -C $stage add --all
+git -C $stage diff --cached --stat
+git -C $stage commit -m 'Publish updated portfolio'
+git -C $stage push origin gh-pages
+```
+
+Verify the Pages deployment result and open the live homepage, a project detail page, and the résumé after each update.
 
 ## Publication review
 
