@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { profile } from '../data/profile';
+import { path } from '../lib/paths';
+---
+<SiteLayout title="Contact" description="Find Hanyao Zhang on GitHub.">
+  <div class="wrap">
+    <header class="page-heading">
+      <h1>Contact</h1>
+      <p>Find me on GitHub to see what I’m building or discuss a project.</p>
+      <div class="action-row">
+        <a class="button primary" href={profile.github}>GitHub / {profile.githubHandle} <span aria-hidden="true">↗</span></a>
+        <a class="quiet-link" href={path('/resume/')}>View résumé <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+  </div>
+</SiteLayout>

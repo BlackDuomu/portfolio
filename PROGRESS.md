@@ -1,0 +1,14 @@
+# Progress
+
+## 2026-12-10
+
+- Indexed the NAS, relevant D-drive project roots, E-drive root, and public GitHub repositories.
+- Located source material for the requested projects, plus additional engineering candidates.
+- Verified that the existing GitHub profile repository is private.
+- Built the portfolio with nine project case studies, a printable résumé, and separate Markdown and TypeScript content.
+- Added source-based screenshots and figures for MySport, AquaSim, and War and Peace. Included the MySport random and subject-held-out splits and the AquaSim test errors with their evaluation conditions.
+- Drafted nine project READMEs and committed the English profile README to `portfolio-profile-review` in the private profile repository.
+- Verified both static build targets, 56 browser route and viewport combinations, 40 image decode checks, and the ten unique published GitHub links.
+- Prepared Vercel deployment instructions and a manually triggered GitHub Pages workflow. Release approval and production URL verification remain open.
+- Verified README generation for all ten repositories using both a root URL and a GitHub Pages project subpath. Each case-study page contains the expected GitHub link.
+- Built the public War and Peace source with Qt 6.8.3 and MSVC using an external forward declaration. A disposable copy with relative resource paths rendered the Qt board for the case study. The earlier course screenshot remains in the gallery. Rechecked the website and the case-study layout on desktop and mobile.

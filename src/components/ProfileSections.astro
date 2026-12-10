@@ -1,0 +1,44 @@
+---
+import { profile } from '../data/profile';
+---
+<section class="profile-row" id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Experience</h2>
+  <div class="timeline">
+    {profile.experience.map(({ organization, role, date, details }) => (
+      <article class="timeline-item">
+        <p class="date">{date}</p>
+        <h3>{role}</h3>
+        <p class="organization">{organization}</p>
+        <p>{details}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<section class="profile-row" id="education" aria-labelledby="education-heading">
+  <h2 id="education-heading">Education</h2>
+  <div class="timeline-item">
+    <p class="date">{profile.education.date}</p>
+    <h3>{profile.education.school}</h3>
+    <p class="organization">{profile.education.degree}</p>
+    <p>{profile.education.details}</p>
+  </div>
+</section>
+<section class="profile-row" id="skills" aria-labelledby="skills-heading">
+  <h2 id="skills-heading">Skills</h2>
+  <div class="skill-groups">
+    {profile.skills.map(({ label, items }) => (
+      <div>
+        <h3>{label}</h3>
+        <ul class="tags">{items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
+<section class="profile-row" id="awards" aria-labelledby="awards-heading">
+  <h2 id="awards-heading">Awards</h2>
+  <ul class="unmarked awards-list">
+    {profile.awards.map(({ label, details }) => (
+      <li><h3>{label}</h3><p>{details}</p></li>
+    ))}
+  </ul>
+</section>

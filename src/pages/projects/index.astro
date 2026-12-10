@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { allProjects } from '../../lib/projects';
+
+const projects = await allProjects();
+const featured = projects.filter(({ data }) => data.featured);
+const others = projects.filter(({ data }) => !data.featured);
+---
+<SiteLayout title="Projects" description="Machine learning, software engineering, and game development projects by Hanyao Zhang.">
+  <div class="wrap">
+    <header class="page-heading">
+      <h1>Projects</h1>
+      <p>Machine learning systems, applications, and a strategy game built in C++.</p>
+    </header>
+    <section class="work-section" aria-labelledby="featured-heading">
+      <div class="section-bar"><h2 id="featured-heading">Featured work</h2></div>
+      <div class="project-grid">
+        {featured.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+    <section class="work-section" aria-labelledby="more-heading">
+      <div class="section-bar"><h2 id="more-heading">More projects</h2></div>
+      <div class="project-grid">
+        {others.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+  </div>
+</SiteLayout>

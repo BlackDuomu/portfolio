@@ -1,0 +1,12 @@
+node_modules/
+.astro/
+dist/
+output/
+review-local/
+.playwright-cli/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+Thumbs.db

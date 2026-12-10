@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProfileSections from '../components/ProfileSections.astro';
+import { profile } from '../data/profile';
+---
+<SiteLayout title="About" description="About Hanyao Zhang, including work experience, education, skills, and awards.">
+  <div class="wrap">
+    <header class="page-heading">
+      <h1>About</h1>
+      <p>{profile.about}</p>
+    </header>
+    <nav class="section-nav" aria-label="About sections">
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#awards">Awards</a>
+    </nav>
+    <ProfileSections />
+  </div>
+</SiteLayout>

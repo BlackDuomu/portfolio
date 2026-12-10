@@ -1,0 +1,45 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { profile } from '../data/profile';
+import { allProjects } from '../lib/projects';
+import { path } from '../lib/paths';
+
+const featured = (await allProjects()).filter(({ data }) => data.featured);
+---
+<SiteLayout title="Home" description={profile.intro}>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="eyebrow hero-label"><span aria-hidden="true"></span> {profile.headline}</p>
+        <h1 id="name">Hanyao<br class="hero-break" /> Zhang<span class="hero-dot">.</span></h1>
+      </div>
+      <div class="hero-aside">
+        <p>{profile.intro}</p>
+        <div class="action-row">
+          <a class="button primary" href={path('/projects/')}>Explore projects <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href={path('/resume/')}>Résumé <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="work-section" aria-labelledby="selected">
+      <div class="section-bar">
+        <h2 id="selected">Selected projects</h2>
+        <a class="quiet-link" href={path('/projects/')}>All projects <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="project-grid">
+        {featured.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+    <section class="home-about" aria-labelledby="home-about">
+      <div>
+        <p class="eyebrow">About me</p>
+        <h2 id="home-about">Software engineering<br /> at BJUT</h2>
+      </div>
+      <div>
+        <p>{profile.about}</p>
+        <a class="quiet-link" href={path('/about/')}>Experience, education, and skills <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div>
+</SiteLayout>

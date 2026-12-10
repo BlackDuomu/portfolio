@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { path, projectPath } from '../lib/paths';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  showCover?: boolean;
+}
+
+const { project, showCover = true } = Astro.props;
+const { id, data } = project;
+const cover = showCover && data.cover;
+---
+<article class:list={['project-card', { 'text-card': !cover }]}>
+  <a class="card-link" href={projectPath(id)} aria-labelledby={`project-${id}`}>
+    {cover && (
+      <div class:list={['card-media', id]}>
+        <img src={path(cover.src)} alt="" width={cover.width} height={cover.height} decoding="async" />
+      </div>
+    )}
+    <div class="card-body">
+      <p class="eyebrow">{data.category}</p>
+      <h3 id={`project-${id}`}>{data.title} <span aria-hidden="true">↗</span></h3>
+      <p>{data.summary}</p>
+      <ul class="tags" aria-label="Technologies">
+        {data.stack.slice(0, 3).map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </a>
+</article>

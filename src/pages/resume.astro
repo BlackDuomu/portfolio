@@ -1,0 +1,35 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProfileSections from '../components/ProfileSections.astro';
+import { profile } from '../data/profile';
+import { allProjects } from '../lib/projects';
+import { projectPath } from '../lib/paths';
+
+const projects = (await allProjects()).filter(({ data }) => data.featured);
+---
+<SiteLayout title="Résumé" description="Hanyao Zhang’s printable résumé, with experience, education, projects, skills, and awards.">
+  <div class="wrap resume">
+    <header class="page-heading">
+      <h1>{profile.name}</h1>
+      <p>{profile.headline}</p>
+      <a class="quiet-link" href={profile.github}>GitHub / {profile.githubHandle} <span aria-hidden="true">↗</span></a>
+      <button class="button primary print-button" id="print-resume" type="button" hidden>Print or save as PDF</button>
+    </header>
+    <section class="profile-row" aria-labelledby="resume-projects">
+      <h2 id="resume-projects">Selected projects</h2>
+      <ul class="unmarked awards-list">
+        {projects.map(({ id, data }) => (
+          <li><h3><a href={projectPath(id)}>{data.title}</a></h3><p>{data.summary}</p></li>
+        ))}
+      </ul>
+    </section>
+    <ProfileSections />
+  </div>
+</SiteLayout>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#print-resume');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  }
+</script>

@@ -1,0 +1,92 @@
+---
+import { render } from 'astro:content';
+import type { InferGetStaticPropsType } from 'astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { path, projectPath } from '../../lib/paths';
+import { allProjects } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await allProjects();
+  return projects.map((project, index) => ({
+    params: { id: project.id },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+<SiteLayout title={data.title} description={data.summary}>
+  <article class="wrap">
+    <header class="page-heading project-heading">
+      <a class="back-link" href={path('/projects/')}><span aria-hidden="true">←</span> All projects</a>
+      <p class="eyebrow">{data.category}</p>
+      <h1>{data.title}</h1>
+      <p>{data.summary}</p>
+      <ul class="tags" aria-label="Technologies">{data.stack.map((item) => <li>{item}</li>)}</ul>
+      {data.links.length > 0 && (
+        <ul class="unmarked source-links" aria-label="Project links">
+          {data.links.map(({ label, url }) => <li><a class="quiet-link" href={url}>{label} <span aria-hidden="true">↗</span></a></li>)}
+        </ul>
+      )}
+    </header>
+    {data.cover && (
+      <figure class:list={['project-figure', project.id]}>
+        <a href={path(data.cover.src)} aria-label={`Open full image: ${data.cover.alt}`}>
+          <img src={path(data.cover.src)} alt={data.cover.alt} width={data.cover.width} height={data.cover.height} decoding="async" />
+        </a>
+        <figcaption>{data.cover.caption}</figcaption>
+      </figure>
+    )}
+    <div class="project-content">
+      <div class="prose"><Content /></div>
+      {data.architecture.length > 0 && (
+        <section class="workflow architecture" aria-labelledby="architecture-heading">
+          <h2 id="architecture-heading">System architecture</h2>
+          {data.architecture.map(({ title, stages }) => (
+            <div class="architecture-lane">
+              <h3>{title}</h3>
+              <ol>
+                {stages.map((stage) => <li><h4>{stage.title}</h4><p>{stage.details}</p></li>)}
+              </ol>
+            </div>
+          ))}
+        </section>
+      )}
+      {data.workflow.length > 0 && (
+        <section class="workflow" aria-labelledby="workflow-heading">
+          <h2 id="workflow-heading">How it works</h2>
+          <ol>
+            {data.workflow.map(({ title, details }) => <li><h3>{title}</h3><p>{details}</p></li>)}
+          </ol>
+        </section>
+      )}
+      {data.results && (
+        <section class="results" aria-labelledby="results-heading">
+          <h2 id="results-heading">Experiment results</h2>
+          <dl class="metrics">
+            {data.results.metrics.map(({ label, value }) => (
+              <div><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+          <p>{data.results.context}</p>
+        </section>
+      )}
+      {data.gallery.map((image) => (
+        <figure class="project-figure">
+          <a href={path(image.src)} aria-label={`Open full image: ${image.alt}`}>
+            <img src={path(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{image.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <a class="next-project" href={projectPath(next.id)}>
+      <span class="eyebrow">Next project</span>
+      <strong>{next.data.title} <span aria-hidden="true">→</span></strong>
+    </a>
+  </article>
+</SiteLayout>
