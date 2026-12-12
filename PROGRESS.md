@@ -14,3 +14,8 @@
 - Built the public War and Peace source with Qt 6.8.3 and MSVC using an external forward declaration. A disposable copy with relative resource paths rendered the Qt board for the case study. The earlier course screenshot remains in the gallery. Rechecked the website and the case-study layout on desktop and mobile.
 - Published the portfolio to the free GitHub Pages address through the `gh-pages` branch. Verified all 29 hosted files against the tested build, canonical URLs, a custom 404, and desktop and mobile project navigation.
 - Published the English GitHub profile and nine project READMEs. Verified the rendered profile and all ten public README links. Preserved the original source and README versions locally before publishing.
+
+## 2026-12-12
+
+- Renamed the Android prototype and companion service to TongueLens. Revised the case study to cover the university submission and kept its code out of the résumé and GitHub profile highlights.
+- Added two accepted software copyright registration applications to the résumé.

@@ -41,4 +41,10 @@ export const profile = {
     { label: 'Huawei ICT Competition', details: 'Campus First Prize, Innovation Track' },
     { label: 'Academic Excellence Award', details: 'School-level recognition, Beijing University of Technology' },
   ],
+  intellectualProperty: [
+    {
+      label: 'Software copyright registration applications (2)',
+      details: 'Personal Health Consultation Software v1.0 and Personal Health Consultation Data Management System v1.0. Both applications were accepted for processing.',
+    },
+  ],
 } as const;

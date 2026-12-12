@@ -17,8 +17,8 @@ const routes = {
   'Posture-Recognition': 'projects/mysport/',
   BJUTDog: 'projects/bjutdog/',
   BJUTDog_backend: 'projects/bjutdog/',
-  tonguediagnosisfrontend: 'projects/bencao/',
-  tonguediagnosisjavabackend: 'projects/bencao/',
+  'TongueLens-Android': 'projects/tonguelens/',
+  'TongueLens-Service': 'projects/tonguelens/',
   bjutlink: 'projects/bjutlink/',
 };
 

@@ -24,6 +24,14 @@ const projects = (await allProjects()).filter(({ data }) => data.featured);
       </ul>
     </section>
     <ProfileSections />
+    <section class="profile-row" aria-labelledby="resume-ip">
+      <h2 id="resume-ip">Intellectual property</h2>
+      <ul class="unmarked awards-list">
+        {profile.intellectualProperty.map(({ label, details }) => (
+          <li><h3>{label}</h3><p>{details}</p></li>
+        ))}
+      </ul>
+    </section>
   </div>
 </SiteLayout>
 <script>
