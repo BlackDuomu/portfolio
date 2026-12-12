@@ -9,32 +9,21 @@ const featured = (await allProjects()).filter(({ data }) => data.featured);
 ---
 <SiteLayout title="Home" description={profile.intro}>
   <div class="wrap">
-    <section class="hero" aria-labelledby="name">
-      <div>
-        <p class="eyebrow hero-label"><span aria-hidden="true"></span> {profile.headline}</p>
-        <h1 id="name">Hanyao<br class="hero-break" /> Zhang<span class="hero-dot">.</span></h1>
+    <header class="intro">
+      <h1>{profile.name}</h1>
+      <p>I study software engineering at Beijing University of Technology. I build machine learning applications and write strategy games in C++.</p>
+      <div class="action-row"><a href={path('/about/')}>About me</a><a href={path('/resume/')}>View résumé</a></div>
+    </header>
+    <section aria-label="Selected projects">
+      <div class="showcase">
+        {featured.slice().sort((a,b) => Number(b.id === 'war-and-peace') - Number(a.id === 'war-and-peace')).map((project) => <ProjectCard project={project} />)}
       </div>
-      <div class="hero-aside">
-        <p>{profile.intro}</p>
-        <div class="action-row">
-          <a class="button primary" href={path('/projects/')}>Explore projects <span aria-hidden="true">↗</span></a>
-          <a class="quiet-link" href={path('/resume/')}>Résumé <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-    <section class="work-section" aria-labelledby="selected">
-      <div class="section-bar">
-        <h2 id="selected">Selected projects</h2>
-        <a class="quiet-link" href={path('/projects/')}>All projects <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="project-grid">
-        {featured.map((project) => <ProjectCard project={project} />)}
-      </div>
+      <a class="all-work" href={path('/projects/')}>See all projects</a>
     </section>
     <section class="work-section highlights" aria-labelledby="recognition">
       <div class="section-bar">
         <h2 id="recognition">Selected awards</h2>
-        <a class="quiet-link" href={path('/about/#awards')}>All awards &amp; research <span aria-hidden="true">→</span></a>
+        <a class="quiet-link" href={path('/about/#awards')}>All awards</a>
       </div>
       <ul class="unmarked">
         {profile.awards.map((award) => 'project' in award && (
@@ -42,21 +31,16 @@ const featured = (await allProjects()).filter(({ data }) => data.featured);
             <a href={path('/projects/' + award.project + '/')}>
               <span class="year">{award.year}</span>
               <div><h3>{award.label}</h3><p>{award.details}</p></div>
-              <span class="award-project">{award.name} <span aria-hidden="true">→</span></span>
+              <span class="award-project">{award.name}</span>
             </a>
           </li>
         ))}
       </ul>
     </section>
-    <section class="home-about" aria-labelledby="home-about">
-      <div>
-        <p class="eyebrow">About me</p>
-        <h2 id="home-about">Software engineering<br /> at BJUT</h2>
-      </div>
-      <div>
-        <p>{profile.about}</p>
-        <a class="quiet-link" href={path('/about/')}>Experience, education, and skills <span aria-hidden="true">→</span></a>
-      </div>
+    <section class="home-ip">
+      <h2>Intellectual property</h2>
+      <p>Two registered software copyrights and one pending invention patent application.</p>
+      <a href={path('/about/#intellectual-property')}>View all three entries</a>
     </section>
   </div>
 </SiteLayout>

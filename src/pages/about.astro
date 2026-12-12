@@ -1,4 +1,5 @@
 ---
+import { projectPath } from '../lib/paths';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProfileSections from '../components/ProfileSections.astro';
 import { profile } from '../data/profile';
@@ -13,10 +14,19 @@ import { profile } from '../data/profile';
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#awards">Awards</a>
-      <a href="#research">Research &amp; funding</a>
+      <a href="#intellectual-property">Intellectual property</a>
+      <a href="#research">Research &amp; publications</a>
       <a href="#activities">Leadership</a>
       <a href="#skills">Skills</a>
+      <a href="#beyond">Beyond engineering</a>
     </nav>
     <ProfileSections />
+    <section class="profile-row" id="beyond">
+      <h2>Beyond engineering</h2>
+      <div class="prose">
+        <p>I like historical strategy games, especially the way a mountain range or a stretch of coastline can change a decision. That curiosity led me to write my own game, <a href={projectPath('war-and-peace')}>War and Peace</a>.</p>
+        <p>Off screen, I enjoy cycling and playing badminton. I prefer singles because I like figuring out where my opponent will move next.</p>
+      </div>
+    </section>
   </div>
 </SiteLayout>

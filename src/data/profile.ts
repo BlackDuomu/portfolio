@@ -80,8 +80,16 @@ export const profile = {
   ],
   intellectualProperty: [
     {
-      label: 'Software copyright registration applications (2)',
-      details: 'Personal Health Consultation Software v1.0 and Personal Health Consultation Data Management System v1.0. Both applications were accepted for processing.',
+      label: 'Intelligent Sports Posture Recognition and Correction System Based on Multimodal Fusion',
+      details: 'Invention patent application accepted for processing. Patent pending.',
+    },
+    {
+      label: 'Personal Health Consultation Software v1.0',
+      details: 'Registered software copyright',
+    },
+    {
+      label: 'Personal Health Consultation Data Management System v1.0',
+      details: 'Registered software copyright',
     },
   ],
 } as const;

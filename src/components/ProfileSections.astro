@@ -26,14 +26,15 @@ import { profile } from '../data/profile';
 </section>
 {[
   { id: 'awards', title: 'Awards & honors', entries: profile.awards },
-  { id: 'research', title: 'Research & funding', entries: profile.research },
+  { id: 'intellectual-property', title: 'Intellectual property', entries: profile.intellectualProperty },
+  { id: 'research', title: 'Research & publications', entries: profile.research },
 ].map(({ id, title, entries }) => (
   <section class="profile-row" id={id} aria-labelledby={id + '-heading'}>
-    <h2 id={id + '-heading'}>{title}</h2>
+    <h2 id={id + '-heading'}><span id={id === 'intellectual-property' ? 'resume-ip' : undefined}>{title}</span></h2>
     <ul class="unmarked awards-list">
       {entries.map((entry) => (
-        <li class="recognition">
-          <span class="year">{entry.year}</span>
+        <li class:list={[{ recognition: 'year' in entry }]}>
+          {'year' in entry && <span class="year">{entry.year}</span>}
           <div>
             <h3>{entry.label}</h3>
             <p>{entry.details}</p>

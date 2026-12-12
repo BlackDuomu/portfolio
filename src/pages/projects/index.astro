@@ -21,7 +21,7 @@ const others = projects.filter(({ data }) => !data.featured);
     </section>
     <section class="work-section" aria-labelledby="more-heading">
       <div class="section-bar"><h2 id="more-heading">More projects</h2></div>
-      <div class="project-grid">
+      <div class="project-list">
         {others.map((project) => <ProjectCard project={project} />)}
       </div>
     </section>
