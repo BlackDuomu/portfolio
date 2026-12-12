@@ -2,7 +2,7 @@
 
 A static Astro and TypeScript site for projects, experience, education, skills, awards, a printable résumé, and contact information.
 
-[Visit the portfolio](https://blackduomu.github.io/portfolio/)
+[Visit the portfolio](https://blackduomu.com/)
 
 ## Develop and verify
 
@@ -31,19 +31,19 @@ The dev server prints its local URL. The preview serves the production build fro
 
 ## Deploy to GitHub Pages
 
-The portfolio uses the free GitHub Pages address. The `main` branch holds the source. The Pages publishing source is the root of the `gh-pages` branch, which holds the tested static output and `.nojekyll`. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+The portfolio uses `blackduomu.com` and is hosted on GitHub Pages. The `main` branch holds the source. The Pages publishing source is the root of the `gh-pages` branch, which holds the tested static output with `CNAME` and `.nojekyll`. The `portfolio/` directory keeps previously shared paths accessible. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 Build and validate the production paths in PowerShell from the source checkout:
 
 ```powershell
-$env:PORTFOLIO_SITE = 'https://blackduomu.github.io'
-$env:PORTFOLIO_BASE = '/portfolio'
+$env:PORTFOLIO_SITE = 'https://blackduomu.com'
+$env:PORTFOLIO_BASE = '/'
 npm run build
 npm run verify
 npm run preview
 ```
 
-Open the preview URL at `/portfolio/`. Clear both variables and rebuild for root-path review.
+Open the preview URL at `/`.
 
 To publish the verified build, use a fresh temporary checkout from the source directory:
 
@@ -52,7 +52,7 @@ $stage = 'output/gh-pages-update'
 if (Test-Path -LiteralPath $stage) { throw 'Use a fresh temporary checkout.' }
 git clone --single-branch --branch gh-pages https://github.com/BlackDuomu/portfolio.git $stage
 if ($LASTEXITCODE -ne 0) { throw 'Could not clone the publishing branch.' }
-git -C $stage rm -r -- .
+git -C $stage rm -r -- . ':(exclude)CNAME' ':(exclude)portfolio'
 if ($LASTEXITCODE -ne 0) { throw 'Could not clear the previously generated files.' }
 Get-ChildItem -LiteralPath dist -Force | ForEach-Object {
   Copy-Item -LiteralPath $_.FullName -Destination $stage -Recurse -ErrorAction Stop
@@ -68,4 +68,4 @@ Verify the Pages deployment result and open the live homepage, a project detail 
 
 ## Publication review
 
-Review each new case study for attribution and permission to publish team visuals or results. Keep original research and personal materials in the local evidence folder. To regenerate reciprocal links, run `node scripts/render-github-readmes.mjs <live-url>` next to the local draft set. Include the repository subpath for this Pages site. The script checks the local build for the expected links and generates a new set of README files. The [plan](PLAN.md) and [progress log](PROGRESS.md) record status.
+Review each new case study for attribution and permission to publish team visuals or results. Keep original research and personal materials in the local evidence folder. To regenerate reciprocal links, run `node scripts/render-github-readmes.mjs <live-url>` next to the local draft set. Use the live custom-domain URL with the root path. The script checks the local build for the expected links and generates a new set of README files. The [plan](PLAN.md) and [progress log](PROGRESS.md) record status.
