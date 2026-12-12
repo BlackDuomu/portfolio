@@ -15,7 +15,7 @@ workflow:
 
 ## The project
 
-TongueLens is a small Android application I developed for a university Spark Fund submission. It supports photo capture, image upload, and viewing the response from a companion service.
+I built TongueLens as part of a project on image processing and machine learning for tongue health assessment. I led the project, which received BJUT Spark Fund support in 2025 and concluded in March 2026. The app supports photo capture, image upload, and viewing the response from a companion service.
 
 ## My contribution
 

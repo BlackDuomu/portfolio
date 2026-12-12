@@ -138,6 +138,16 @@ section[id] { scroll-margin-top: 1.5rem; }
 .timeline-item .organization { margin-bottom: .3rem; color: var(--ink); font-weight: 750; }
 .resume .print-button { margin-top: .65rem; }
 
+.year { font-size: .89rem; font-weight: 750; color: var(--accent); font-variant-numeric: tabular-nums; }
+.recognition, .highlights li a { display: grid; grid-template-columns: 5.25rem 1fr; gap: .3rem 1rem; align-items: baseline; }
+.recognition .quiet-link { margin-top: .25rem; font-size: .94rem; }
+.highlights li a { grid-template-columns: 5.25rem 1fr auto; padding-block: 1.1rem; text-decoration: none; }
+.highlights li + li { border-top: 1px solid var(--border); }
+.highlights h3 { font-size: 1.2rem; margin-bottom: .3rem; }
+.highlights p { color: var(--muted); }
+.award-project { color: var(--accent); font-weight: 700; }
+.highlights a:hover .award-project { text-decoration: underline; }
+
 @media (max-width: 58rem) {
   .wrap { width: min(100% - 3rem, 75rem); }
   .hero { grid-template-columns: 1fr .9fr; gap: 1.5rem; }
@@ -150,6 +160,7 @@ section[id] { scroll-margin-top: 1.5rem; }
   .site-header nav { width: 100%; gap: .55rem 1.15rem; }
   .site-header nav a { min-height: 2.75rem; padding-block: .55rem; }
   .hero { grid-template-columns: 1fr; align-items: start; gap: 1.45rem; padding-block: 2.65rem 2.2rem; }
+  .recognition, .highlights li a { grid-template-columns: 1fr; }
   .hero h1 { max-width: 9ch; font-size: clamp(3.9rem, 14vw, 6.5rem); }
   .hero-aside { padding: 0 0 0 .85rem; }
   .hero-aside > p { max-width: 35ch; margin-bottom: .85rem; }
@@ -175,4 +186,8 @@ section[id] { scroll-margin-top: 1.5rem; }
   .resume .timeline, .resume .skill-groups, .resume .awards-list { gap: .42rem; }
   .resume .tags li { padding: .07rem .26rem; border: 1px solid #d6d1db; }
   .resume a { text-decoration: none; }
+  .resume .recognition { grid-template-columns: 5.25rem 1fr; gap: .6rem; }
+  .resume .recognition .quiet-link { display: none; }
+  .resume .profile-row h2 { font-size: 14pt; }
+  .resume .profile-row h3 { font-size: 11pt; }
 }

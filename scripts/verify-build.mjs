@@ -13,7 +13,7 @@ const htmlFiles = [...paths].filter((file) => file.endsWith('.html'));
 const documents = new Map();
 const externalLinks = new Set();
 const expectedPages = ['index.html', 'about/index.html', 'contact/index.html', 'projects/index.html', 'resume/index.html', '404.html'];
-const privatePatterns = /(?:\b[a-z]:[\\/](?:users|portfolio|mysport)|file:\/\/|review-local\/|gh[oprsu]_[A-Za-z0-9]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:https?:\/\/)(?:localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)|\b23080305\b)/i;
+const privatePatterns = /(?:\b[a-z]:[\\/](?:users|portfolio|mysport)|file:\/\/|review-local\/|gh[oprsu]_[A-Za-z0-9]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:https?:\/\/)(?:localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)|\b\d{8}\b|\b1[3-9]\d{9}\b|[\w.+-]+@[\w.-]+\.[a-z]{2,})/i;
 
 function* elements(node) {
   if (node.tagName) yield node;
@@ -33,6 +33,8 @@ for (const file of htmlFiles) {
   assert.equal(nodes.filter(([tag]) => tag === 'h1').length, 1, `Expected one H1 in ${file}`);
   assert(nodes.some(([tag, attrs]) => tag === 'html' && attrs.lang === 'en'), `Missing English lang in ${file}`);
   assert(nodes.every(([tag, attrs]) => tag !== 'img' || 'alt' in attrs), `Missing image alt in ${file}`);
+  assert(nodes.some(([tag, attrs]) => tag === 'meta' && attrs.name === 'robots' && attrs.content.split(/,\s*/).includes('noindex')), `Missing noindex in ${file}`);
+  assert(nodes.some(([tag, attrs]) => tag === 'meta' && attrs.name === 'referrer' && attrs.content === 'no-referrer'), `Missing referrer policy in ${file}`);
   documents.set(file, { nodes, ids });
 }
 

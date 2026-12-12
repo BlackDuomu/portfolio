@@ -38,4 +38,10 @@ MySport started with a practical question: can a smartphone and a wrist sensor p
 
 ## My contribution
 
-I led the Keystone team, developed the HarmonyOS wearable data-collection app, and designed the flow for organizing and aligning the motion data. I helped design the dual-stream Transformer and set up the training and inference workflow. The Android-to-backend integration and experiment results came from the team project.
+I led a five-person team and organized data collection with more than 50 volunteers. I developed the HarmonyOS watch app, aligned the wrist signals with video clips and helped design the dual-stream Transformer. I also worked on the Android client and connected the Spring Boot backend to the FastAPI inference service.
+
+The project won First Prize in the Innovation Track of BJUT’s 2025 Huawei ICT Competition campus selection.
+
+## Testing on a new player
+
+The random split gave us 69.4% joint accuracy. In a separate test, we trained on one player and evaluated on another. Accuracy dropped to 40.6%. That result changed how I read the first score. It told me little about what a new player could expect from the app.

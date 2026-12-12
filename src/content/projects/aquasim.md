@@ -37,4 +37,10 @@ AquaSim reconstructs three-dimensional environmental fields in China's coastal s
 
 ## My contribution
 
-I organized the public engineering archive around the data-preparation workflow, the training entry point, and the configuration used to reproduce the pipeline. The local experiment archive records normalization settings, training history, and the selected model's evaluation.
+In a team of three, I led data preparation and model implementation. I combined ocean observations with seafloor elevation data, normalized the variables and extracted 3D patches for training and validation. I used Optuna to tune the weights of the physical constraints and ran ablation experiments to see which terms helped.
+
+## Comparing the models
+
+We compared the model with ridge regression, 3D ConvMixer and mean interpolation. In our experiments, the model reduced RMSE by 39–51%, depending on the baseline. The metrics below describe one held-out evaluation in normalized units.
+
+Our project received Second Prize in the Beijing undergraduate division of the 2026 National College Student Statistical Modeling Competition.

@@ -31,6 +31,23 @@ const featured = (await allProjects()).filter(({ data }) => data.featured);
         {featured.map((project) => <ProjectCard project={project} />)}
       </div>
     </section>
+    <section class="work-section highlights" aria-labelledby="recognition">
+      <div class="section-bar">
+        <h2 id="recognition">Selected awards</h2>
+        <a class="quiet-link" href={path('/about/#awards')}>All awards &amp; research <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="unmarked">
+        {profile.awards.map((award) => 'project' in award && (
+          <li>
+            <a href={path('/projects/' + award.project + '/')}>
+              <span class="year">{award.year}</span>
+              <div><h3>{award.label}</h3><p>{award.details}</p></div>
+              <span class="award-project">{award.name} <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
     <section class="home-about" aria-labelledby="home-about">
       <div>
         <p class="eyebrow">About me</p>
