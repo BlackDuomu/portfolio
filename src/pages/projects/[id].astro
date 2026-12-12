@@ -29,7 +29,7 @@ const { Content } = await render(project);
       <ul class="tags" aria-label="Technologies">{data.stack.map((item) => <li>{item}</li>)}</ul>
       {data.links.length > 0 && (
         <ul class="unmarked source-links" aria-label="Project links">
-          {data.links.map(({ label, url }) => <li><a class="quiet-link" href={url}>{label} <span aria-hidden="true">↗</span></a></li>)}
+          {data.links.map(({ label, url }) => <li><a class="quiet-link" href={url}>{label} <span class="outbound" aria-hidden="true">→</span></a></li>)}
         </ul>
       )}
     </header>

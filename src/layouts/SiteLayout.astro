@@ -26,7 +26,6 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow, noimageindex" />
     <meta name="referrer" content="no-referrer" />
     <title>{pageTitle}</title>
     <meta property="og:title" content={pageTitle} />
@@ -41,7 +40,7 @@ const nav = [
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="wordmark" href={path('/')} aria-label="Hanyao Zhang, home">
-          <span>{profile.name}</span>
+          <svg width="31" height="32" viewBox="0 0 32 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 1 30 9v16l-14 8-14-8V9Z M2 20 11 11l8 8 5-5 6 6M7 27l8-8 11 8"/></svg><span>{profile.name}</span>
         </a>
         <nav aria-label="Main navigation">
           {nav.map(({ name, href }) => (
@@ -57,7 +56,7 @@ const nav = [
       <div class="wrap footer-inner">
         <span>{profile.name}</span>
         <div class="footer-links">
-          <a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
+          <a href={profile.github}>GitHub <span class="outbound" aria-hidden="true">→</span></a>
           <a href={path('/contact/')}>Contact <span aria-hidden="true">→</span></a>
         </div>
       </div>

@@ -33,7 +33,7 @@ for (const file of htmlFiles) {
   assert.equal(nodes.filter(([tag]) => tag === 'h1').length, 1, `Expected one H1 in ${file}`);
   assert(nodes.some(([tag, attrs]) => tag === 'html' && attrs.lang === 'en'), `Missing English lang in ${file}`);
   assert(nodes.every(([tag, attrs]) => tag !== 'img' || 'alt' in attrs), `Missing image alt in ${file}`);
-  assert(nodes.some(([tag, attrs]) => tag === 'meta' && attrs.name === 'robots' && attrs.content.split(/,\s*/).includes('noindex')), `Missing noindex in ${file}`);
+  assert(!nodes.some(([tag, attrs]) => tag === 'meta' && attrs.name === 'robots' && /noindex|nofollow|noimageindex|none/i.test(attrs.content)), `Indexing restricted in ${file}`);
   assert(nodes.some(([tag, attrs]) => tag === 'meta' && attrs.name === 'referrer' && attrs.content === 'no-referrer'), `Missing referrer policy in ${file}`);
   documents.set(file, { nodes, ids });
 }

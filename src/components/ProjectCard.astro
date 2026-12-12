@@ -10,13 +10,19 @@ interface Props {
 const { project, showCover = true } = Astro.props;
 const { id, data } = project;
 const cover = showCover && data.cover;
+const notes: Record<string, [string,string]> = {
+  'war-and-peace': ['C++ / Qt', 'I wanted to see how a mountain range could change a player’s strategy. I wrote the terrain generator, the game rules and the computer opponent.'],
+  mysport: ['HarmonyOS / PyTorch', 'I built the watch app and led a team of five. More than 50 volunteers helped us record tennis swings on camera and at the wrist.'],
+  aquasim: ['Python / Optuna', 'I combined ocean measurements with seafloor maps to reconstruct missing data along China’s coast. Our model cut RMSE by 39–51% across three baselines.'],
+};
+const note = cover && notes[id];
 ---
 <article class:list={['project-card', id, { 'text-card': !cover }]}>
   <a class="card-link" href={projectPath(id)}>
     <div class="card-body">
-      <h3>{data.title}</h3>
-      <p>{id === 'war-and-peace' ? 'I built a turn-based strategy game from scratch in C++ and Qt, from the terrain generator to the computer opponent.' : data.summary}</p>
-      {cover && <span>View project</span>}
+      {note && <small>{note[0]}</small>}
+      <h3>{data.title}{cover && <span aria-hidden="true"> →</span>}</h3>
+      <p>{note ? note[1] : data.summary}</p>
     </div>
     {cover && <div class="card-media"><img src={path(cover.src)} alt="" width={cover.width} height={cover.height} decoding="async" /></div>}
   </a>

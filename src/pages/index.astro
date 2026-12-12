@@ -10,15 +10,21 @@ const featured = (await allProjects()).filter(({ data }) => data.featured);
 <SiteLayout title="Home" description={profile.intro}>
   <div class="wrap">
     <header class="intro">
-      <h1>{profile.name}</h1>
-      <p>I study software engineering at Beijing University of Technology. I build machine learning applications and write strategy games in C++.</p>
-      <div class="action-row"><a href={path('/about/')}>About me</a><a href={path('/resume/')}>View résumé</a></div>
+      <div>
+        <h1>{profile.name}</h1>
+        <p class="byline">Software engineering at Beijing University of Technology</p>
+      </div>
+      <div>
+        <p>I build machine learning applications. Lately, I’ve been matching wrist sensor data to video to see what happens during a tennis swing.</p>
+        <div class="action-row"><a href={path('/resume/')}>Résumé</a><a href={profile.github}>GitHub <span class="outbound" aria-hidden="true">→</span></a><a href={path('/about/')}>About me</a></div>
+      </div>
     </header>
     <section aria-label="Selected projects">
+      <div class="section-bar work-section"><h2>Selected work</h2><a class="quiet-link" href={path('/projects/')}>All projects →</a></div>
       <div class="showcase">
         {featured.slice().sort((a,b) => Number(b.id === 'war-and-peace') - Number(a.id === 'war-and-peace')).map((project) => <ProjectCard project={project} />)}
       </div>
-      <a class="all-work" href={path('/projects/')}>See all projects</a>
+
     </section>
     <section class="work-section highlights" aria-labelledby="recognition">
       <div class="section-bar">
