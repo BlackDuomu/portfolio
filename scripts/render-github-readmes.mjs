@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
@@ -25,7 +26,8 @@ const routes = {
 const drafts = resolve('review-local/github');
 const destination = resolve(output);
 const directories = (await readdir(drafts, { withFileTypes: true }))
-  .filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+  .filter((entry) => entry.isDirectory() && existsSync(join(drafts, entry.name, 'README.md')))
+  .map((entry) => entry.name).sort();
 assert.deepEqual(directories, Object.keys(routes).sort(), 'Update the route mapping when the reviewed README set changes.');
 
 const rendered = await Promise.all(directories.map(async (repository) => {
